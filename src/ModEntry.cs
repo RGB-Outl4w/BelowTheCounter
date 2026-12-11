@@ -9,6 +9,7 @@ namespace BelowTheCounter
         private const string SaveKey = "basement";
         private BasementState state;
         private BasementWindow window;
+        private BasementLocation location;
         private ModLog log;
         private Catalog catalog;
         private bool catalogueRead;
@@ -18,7 +19,8 @@ namespace BelowTheCounter
         public void Init(ModManifest manifest)
         {
             log = new ModLog(manifest);
-            window = new BasementWindow(Open);
+            window = new BasementWindow(Enter, () => location.Leave());
+            location = new BasementLocation(window.CloseBasement);
         }
 
         public void OnEnable()
@@ -26,8 +28,10 @@ namespace BelowTheCounter
             ModHook.OnModItemDirectoryInit += RegisterItems;
             ModHook.OnGameLoadedLate += Load;
             ModHook.OnReturningStoreLate += window.ShowHatch;
-            ModHook.OnLeavingStoreEarly += window.CloseAll;
+            ModHook.OnLeavingStoreEarly += LeaveStore;
+            ModHook.OnGoingSleepEarly += location.Reset;
             ModHook.OnGoingSleepLate += Night;
+            ModHook.OnGameOver += EndRun;
             log.Log("Basement cultivation enabled");
         }
 
@@ -53,9 +57,11 @@ namespace BelowTheCounter
             ModHook.OnModItemDirectoryInit -= RegisterItems;
             ModHook.OnGameLoadedLate -= Load;
             ModHook.OnReturningStoreLate -= window.ShowHatch;
-            ModHook.OnLeavingStoreEarly -= window.CloseAll;
+            ModHook.OnLeavingStoreEarly -= LeaveStore;
+            ModHook.OnGoingSleepEarly -= location.Reset;
             ModHook.OnGoingSleepLate -= Night;
-            window.CloseAll();
+            ModHook.OnGameOver -= EndRun;
+            LeaveStore();
             state = null;
             actions = null;
             catalogueRead = false;
@@ -70,6 +76,7 @@ namespace BelowTheCounter
 
         private void Load()
         {
+            LeaveStore();
             state = null;
             actions = null;
             try
@@ -91,13 +98,23 @@ namespace BelowTheCounter
 
         private void Night()
         {
-            window.CloseBasement();
             if (state != null && cultivation.Advance(state, StoreStation.GetDayCounter(), BasementPower.Run))
                 Save();
         }
 
-        private void Open()
+        private void LeaveStore()
         {
+            location.Reset();
+            window.CloseAll();
+        }
+
+        private void EndRun(string reason) => LeaveStore();
+
+        private void Enter() => location.Enter(state?.Level ?? 0, OpenControls);
+
+        private void OpenControls()
+        {
+            location.ShowPlants(state, catalog);
             if (state == null || PlayerStore.Instance == null)
                 window.ShowUnavailable();
             else
@@ -111,7 +128,11 @@ namespace BelowTheCounter
             var status = action();
             if (status == null)
                 Save();
-            window.Show(state, catalog, cultivation, actions, Act, status, keepScroll: true);
+            location.Refresh(state.Level, () =>
+            {
+                location.ShowPlants(state, catalog);
+                window.Show(state, catalog, cultivation, actions, Act, status, keepScroll: true);
+            });
         }
     }
 }

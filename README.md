@@ -1,6 +1,8 @@
 # Below the Counter
 
-Below the Counter is a standalone cultivation expansion for Probably Stolen **101-Rev5 (1.0.1.5)**. Open **Basement hatch** near the floor drain at the lower left of the shop. Renovate for 90 credits to start with two beds. The second and third renovations become available on days 5 and 12 and expand the cellar to four and six beds.
+Below the Counter is a standalone cultivation expansion for Probably Stolen **101-Rev5 (1.0.1.5)**. Open **Basement hatch** near the floor drain at the lower left of the shop. The screen fades through black into a dedicated cellar view. Click the hatch at the top of the cellar stairs or press **Esc** to go back.
+
+The cellar starts sealed and opens with two beds after the 90-credit renovation. The second renovation is available on day 5 and opens the expanded room with four beds. The day 12 renovation adds two planting spots to that room. Changes to the room artwork fade through black. Each save opens directly to its current renovation, with crops visible in their beds. Hover over controls, crops, and equipment for hints about what they do.
 
 Plant compatible seeds from your bag or back room, or place a limited daily seed order. Water a bed before sleeping. Collect the ripe crop into your bag or back room and sell it through the ordinary shop. Grow legal Glasspod for material buyers or risk trading prohibited Cinderveil with customers who accept contraband.
 
@@ -16,7 +18,7 @@ Run from the project directory with a .NET 10 SDK. The mod targets .NET Standard
 
 The script compiles against the installed game, stages `dist/BelowTheCounter`, checks the simulation and package, and invokes the game's scanner. Omit `-GameDir` for the default Windows Steam library or set `PROBABLY_STOLEN_GAME_DIR` to your install path. The script creates a ZIP you can extract into the game's `Mods` folder. Use `-InstallLocal` to copy the package directly while the game is closed. Activate it through the game's Modding menu, restart, and open a run. English and Russian follow the game's locale. The mod asks for zero capabilities.
 
-Regenerate original PNGs with `python tools/draw_assets.py` using Pillow 13. The package uses the engine's shop UI widgets and fonts. It ships original sprites and no game assemblies, artwork, fonts, or sounds.
+Regenerate the original sprites, console trim, and Workshop preview with `python tools/draw_assets.py` using Pillow 13. The three original room backgrounds are checked in as PNGs. The package uses the engine's shop UI widgets and fonts at runtime and ships only mod artwork. [Artwork production notes](docs/artwork.md)
 
 ## Progression and compatibility
 

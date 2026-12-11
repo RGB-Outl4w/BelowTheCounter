@@ -23,7 +23,6 @@ need_cash,The shop has insufficient cash.
 too_early,The next renovation is unavailable until the listed day.
 unavailable,The basement save could not be opened.
 unavailable_action,This action is unavailable.
-return,Return to shop
 power_explained,Equipment draws reactor charge or pays the listed grid fee per operation. If power is unavailable, the operation waits.
 water_stock,Water tank · {0}/{1}
 tank_full,The tank is full or unavailable.
@@ -82,3 +81,24 @@ cinderveil,Cinderveil
 cinderveil_seed,Cinderveil seed
 cinderveil_seed_desc,A prohibited cellar cultivar. The station classifies the seed itself as contraband.
 cinderveil_desc,Sealed red pods used in unlicensed industrial dyes. Station trade is prohibited.
+day,Day {0}
+tip_hatch,Go downstairs to the cellar beneath the shop.
+tip_return,Go upstairs to the shop. You can also press Esc.
+tip_expand,Renovate for {0} total beds. Available from day {1}.
+tip_beds_tab,Plant seeds, tend beds and collect ripe crops.
+tip_equipment_tab,Renovate the cellar, install equipment and configure automation.
+tip_stock_tab,Order seeds and collect stock from basement storage.
+tip_empty,Plant a seed from your bag, back room or cellar seed locker.
+tip_crop,{0} · {1} growth required · {2} units per ripe bed.
+tip_harvest,Move one unit to your bag or back room. Any remaining crop stays in the bed.
+tip_growth,Water this bed before sleeping to gain growth overnight.
+tip_water_tank,Watering uses one charge from the tank when available.
+tip_water_cash,Pay for one watering. Wet beds grow overnight.
+tip_refill,Buy water to fill the tank to capacity.
+tip_switch_off,Stop this equipment from running overnight.
+tip_lamp,Boost growth in watered beds overnight. Only one lamp runs at a time.
+tip_switch_on,Allow this equipment to run overnight when supplies and power are available.
+tip_install,Pay the displayed amount to install this equipment.
+tip_order_prohibited,Order one seed. Station inspections can identify it as contraband.
+tip_order,Order one seed using today's supplier allowance.
+tip_withdraw,Move one unit to your bag or back room if there is space.

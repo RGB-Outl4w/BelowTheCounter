@@ -67,8 +67,13 @@ var english = File.ReadLines(Path.Combine(package, "Localization", "en.csv"))
 var russian = File.ReadLines(Path.Combine(package, "Localization", "ru.csv"))
     .Select(line => line.Split(',', 2)[0]).ToHashSet();
 Require(english.SetEquals(russian), $"English and Russian have the same {english.Count} keys");
+var paper = Path.Combine(package, "Textures", "Paper");
+Require(new[] { "scene_sealed", "scene_growroom", "scene_expanded", "door_highlight", "control_bezel" }
+    .All(key => File.Exists(Path.Combine(paper, key + ".png"))),
+    "All cellar scenes and interface furnishings are packaged");
 Require(catalog.Crops.All(crop => english.Contains(crop.Key)
-    && Enumerable.Range(1, 3).All(stage => File.Exists(Path.Combine(package, "Textures", "Paper", $"stage_{crop.Key}_{stage}.png")))
+    && Enumerable.Range(1, 3).All(stage => File.Exists(Path.Combine(paper, $"stage_{crop.Key}_{stage}.png"))
+        && File.Exists(Path.Combine(paper, $"plant_{crop.Key}_{stage}.png")))
     && (!crop.IsCustom || File.Exists(Path.Combine(package, "Textures", "Items", crop.Produce + ".png"))
         && File.Exists(Path.Combine(package, "Textures", "Items", crop.Seed + ".png")))),
     "All crops have localized names and packaged artwork");
