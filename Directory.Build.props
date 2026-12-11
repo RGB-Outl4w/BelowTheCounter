@@ -1,0 +1,7 @@
+<Project>
+  <PropertyGroup>
+    <GameDir Condition="'$(GameDir)' == '' and '$(PROBABLY_STOLEN_GAME_DIR)' != ''">$(PROBABLY_STOLEN_GAME_DIR)</GameDir>
+    <GameDir Condition="'$(GameDir)' == ''">$(MSBuildProgramFiles32)\Steam\steamapps\common\Probably Stolen</GameDir>
+    <GameManaged>$(GameDir)\Probably Stolen_Data\Managed</GameManaged>
+  </PropertyGroup>
+</Project>

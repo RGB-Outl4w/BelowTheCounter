@@ -1,0 +1,84 @@
+title,Below the Counter
+hatch,Basement hatch
+sealed,The old cellar needs a drain and new beds before it can take a crop.
+cash,Shop cash · {0} cr
+expand,Open {0} beds for {1} cr
+expand_day,Work can start on day {0}.
+beds_tab,Beds
+equipment_tab,Equipment
+stock_tab,Stock & orders
+instructions,Plant from the seed locker or from the bag or back room. Watered beds grow when you sleep.
+bed,Bed {0}
+plant_named,Plant {0}
+repeat,Next sowing · {0}
+harvest,Collect {0} · {1} left
+growing,{0} · {1}/{2} growth
+watered,Watered for tonight
+water,Water ({0} cr)
+water_tank,Water from tank
+need_seed,Put an owned standard seed in the bag or back room, or order seed under Stock & orders.
+empty_bed,No compatible seed. Check Stock & orders.
+inventory_full,Make room in the bag or back room. Your stock is still where you left it.
+need_cash,The shop has insufficient cash.
+too_early,The next renovation is unavailable until the listed day.
+unavailable,The basement save could not be opened.
+unavailable_action,This action is unavailable.
+return,Return to shop
+power_explained,Equipment draws reactor charge or pays the listed grid fee per operation. If power is unavailable, the operation waits.
+water_stock,Water tank · {0}/{1}
+tank_full,The tank is full or unavailable.
+refill,Buy {0} water for {1} cr
+power_cost,Per operation · {0} cr on grid / {1} reactor charge
+lamp_boost,+{0} growth per watered bed
+switch_on,Switch on
+switch_off,Switch off
+installed,Installed
+needs_equipment,Requires cellar level {0} and {1}.
+needs_room,Requires cellar level {0}.
+install,Install for {0} cr
+cistern,Settlement tank
+cistern_desc,Stores 12 water charges. Each bed uses one charge per watering.
+pump,Timed pump
+pump_desc,Waters planted dry beds from the tank at night.
+locker,Seed locker
+locker_desc,Holds 12 seeds and receives stock orders directly.
+crates,Produce crates
+crates_desc,Holds 18 units of harvested stock for later collection.
+cutter,Harvest cutter
+cutter_desc,Collects a ready bed when the crates have room for the entire remaining harvest.
+seeder,Feed seeder
+seeder_desc,Uses one seed from the locker to replant the last crop in an empty bed.
+task_lamp,Strip lamp
+task_lamp_desc,Low-draw supplemental light for slow crops.
+array,Flood array
+array_desc,High-draw lights for rapid turnover.
+tank_extension,Second tank
+tank_extension_desc,Adds 12 water charges of capacity.
+locker_extension,Locker rack
+locker_extension_desc,Adds 12 spaces for seeds.
+crate_extension,Crate rack
+crate_extension_desc,Adds 18 spaces for produce.
+orders,Seed orders · {0} available today
+orders_locker,Orders go straight to the seed locker.
+orders_bag,Orders go to the bag or back room.
+order,{0} seed · {1} cr
+order_limit,The seed supplier has closed its order book for today.
+locker_full,The seed locker is full.
+seed_stock,Seed locker · {0}/{1}
+product_stock,Produce crates · {0}/{1}
+withdraw_seed,Take one ({0} stored)
+withdraw_product,Take {0} ({1} stored)
+prohibited,{0} [prohibited]
+fillerweed,Fillerweed
+nutrifruit,Nutrifruit
+kotton,Kotton
+dream_cap,Dream Cap
+coffee,Coffee
+glasspod,Glasspod
+glasspod_seed,Glasspod seed
+glasspod_seed_desc,Cellar seed for a plant that grows glassy craft resin.
+glasspod_desc,Hardened resin pods used to make cheap insulating panels.
+cinderveil,Cinderveil
+cinderveil_seed,Cinderveil seed
+cinderveil_seed_desc,A prohibited cellar cultivar. The station classifies the seed itself as contraband.
+cinderveil_desc,Sealed red pods used in unlicensed industrial dyes. Station trade is prohibited.

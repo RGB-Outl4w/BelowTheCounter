@@ -1,0 +1,11 @@
+"workshopitem"
+{
+    "appid"            "4348910"
+    "publishedfileid"  "0"
+    "contentfolder"    "REPLACE_WITH_ABSOLUTE_PATH_TO_DIST_BELOWTHECOUNTER"
+    "previewfile"      "REPLACE_WITH_ABSOLUTE_PATH_TO_WORKSHOP_PREVIEW_PNG"
+    "visibility"       "2"
+    "title"            "Below the Counter"
+    "description"      "Renovate the cellar beneath your shop, grow stock for station customers, and outfit up to six beds with powered cultivation equipment. Supports English and Russian. Targets Probably Stolen VERSION 101-Rev5."
+    "changenote"       "0.1.0 initial test build"
+}

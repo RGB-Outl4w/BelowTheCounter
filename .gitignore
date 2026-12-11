@@ -1,0 +1,6 @@
+bin/
+obj/
+dist/
+**/bin/
+**/obj/
+/workshop/*.vdf

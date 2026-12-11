@@ -1,0 +1,32 @@
+{
+  "Rooms": [
+    { "Beds": 2, "Price": 90, "Day": 1 },
+    { "Beds": 4, "Price": 240, "Day": 5 },
+    { "Beds": 6, "Price": 540, "Day": 12 }
+  ],
+  "Crops": [
+    { "Key": "fillerweed", "Seed": "fillerweed_seed", "Produce": "fillerweed", "Work": 3, "Yield": 3, "SeedPrice": 10, "Room": 1 },
+    { "Key": "nutrifruit", "Seed": "nutrifruit_seed", "Produce": "nutrifruit", "Work": 5, "Yield": 6, "SeedPrice": 44, "Room": 1 },
+    { "Key": "kotton", "Seed": "kotton_seed", "Produce": "kotton_fiber", "Work": 4, "Yield": 1, "SeedPrice": 23, "Room": 1 },
+    { "Key": "dream_cap", "Seed": "dream_cap_seed", "Produce": "dream_cap", "Work": 4, "Yield": 3, "SeedPrice": 29, "Room": 2 },
+    { "Key": "coffee", "Seed": "coffee_bean", "Produce": "coffee_bean", "Work": 5, "Yield": 2, "SeedPrice": 32, "Room": 2 },
+    { "Key": "glasspod", "Seed": "btc_glasspod_seed", "Produce": "btc_glasspod", "Work": 5, "Yield": 3, "SeedPrice": 38, "Room": 2, "ProduceValue": 29, "TradeTag": "MATERIAL" },
+    { "Key": "cinderveil", "Seed": "btc_cinderveil_seed", "Produce": "btc_cinderveil", "Work": 6, "Yield": 3, "SeedPrice": 65, "Room": 2, "ProduceValue": 52, "TradeTag": "CHEMICAL_SUPPLIES", "Contraband": 2 }
+  ],
+  "Equipment": [
+    { "Id": "cistern", "Price": 70, "Room": 1, "Capacity": 12 },
+    { "Id": "pump", "Price": 125, "Room": 2, "Requires": "cistern", "Power": 10, "Fee": 1 },
+    { "Id": "locker", "Price": 65, "Room": 1, "Capacity": 12 },
+    { "Id": "crates", "Price": 95, "Room": 2, "Capacity": 18 },
+    { "Id": "cutter", "Price": 205, "Room": 2, "Requires": "crates", "Power": 20, "Fee": 2 },
+    { "Id": "seeder", "Price": 250, "Room": 3, "Requires": "locker", "Power": 15, "Fee": 2 },
+    { "Id": "task_lamp", "Price": 155, "Room": 2, "Power": 24, "Fee": 2, "Boost": 1 },
+    { "Id": "array", "Price": 270, "Room": 3, "Power": 60, "Fee": 6, "Boost": 2 },
+    { "Id": "tank_extension", "Price": 110, "Room": 3, "Requires": "cistern", "Capacity": 12 },
+    { "Id": "locker_extension", "Price": 90, "Room": 3, "Requires": "locker", "Capacity": 12 },
+    { "Id": "crate_extension", "Price": 140, "Room": 3, "Requires": "crates", "Capacity": 18 }
+  ],
+  "WaterPrice": 2,
+  "ReservePack": 4,
+  "DailySeedOrders": 4
+}

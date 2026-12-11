@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Manifest>
+  <ID>below_the_counter</ID>
+  <Name>Below the Counter</Name>
+  <Author>OutlawRGB</Author>
+  <ModVersion>0.1.0</ModVersion>
+  <Description>Renovate the cellar beneath your shop and grow stock for station customers.</Description>
+  <GameVersions><Version>1.0.1.5</Version></GameVersions>
+  <Prerequisites />
+  <Assemblies><Assembly>BelowTheCounter.dll</Assembly></Assemblies>
+  <Capabilities />
+</Manifest>
