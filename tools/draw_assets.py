@@ -2,7 +2,7 @@
 from pathlib import Path
 from random import Random
 
-from PIL import Image, ImageColor, ImageDraw, ImageFont
+from PIL import Image, ImageColor, ImageDraw, ImageFont, ImageOps
 
 
 ROOT = Path(__file__).resolve().parents[1] / "Textures"
@@ -391,25 +391,50 @@ def furnishings():
 
 
 def workshop_preview():
-    image = Image.new("RGB", (256, 256), "#23232d")
+    size = 1280
+    with Image.open(ROOT / "Paper/scene_growroom.png") as scene:
+        illustration = scene.crop((29, 0, 1111, scene.height)).convert("RGB")
+    image = ImageOps.fit(illustration, (size, size), Image.Resampling.LANCZOS, centering=(.5, .15))
+    veil = Image.new("L", (1, size))
+    veil.putdata([round(245 * max(0, (y - 470) / (size - 470)) ** .79) for y in range(size)])
+    image.paste("#171414", (0, 0, size, size), veil.resize(image.size, Image.Resampling.NEAREST))
     draw = ImageDraw.Draw(image)
-    draw.rectangle((8, 8, 247, 247), outline=STEEL)
-    draw.line((20, 72, 235, 72), fill=LAMP)
-    draw.line((20, 214, 235, 214), fill=STEEL)
-    draw.text((128, 27), "BELOW THE", anchor="mm", font=ImageFont.load_default(size=22), fill=LAMP)
-    draw.text((128, 52), "COUNTER", anchor="mm", font=ImageFont.load_default(size=32), fill="#e1cf9e")
-    draw.polygon([(43, 82), (211, 82), (234, 205), (20, 205)], fill="#34332e")
-    draw.line((128, 74, 128, 92), fill=STEEL, width=3)
-    draw.rectangle((103, 91, 154, 100), fill=EDGE)
-    draw.line((107, 100, 150, 100), fill=LAMP, width=2)
-    draw.polygon([(107, 102), (150, 102), (186, 190), (71, 190)], fill="#524739")
-    plant = Image.open(ROOT / "Paper/stage_glasspod_3.png").resize((100, 100), Image.Resampling.NEAREST)
-    image.paste(plant, (78, 105), plant)
-    draw.text((128, 231), "A PROBABLY STOLEN MOD", anchor="mm",
-              font=ImageFont.load_default(size=12), fill="#a8b8ac")
+    corner = 26
+    for inset, color, weight in ((29, "#221916", 7), (35, "#977352", 2)):
+        far = size - 1 - inset
+        points = [(inset + corner, inset), (far - corner, inset), (far, inset + corner),
+                  (far, far - corner), (far - corner, far), (inset + corner, far),
+                  (inset, far - corner), (inset, inset + corner), (inset + corner, inset)]
+        draw.line(points, fill=color, width=weight)
+    for x in (74, size - 74):
+        for y in (75, size - 75):
+            draw.ellipse((x - 6, y - 6, x + 6, y + 6), fill="#332623", outline="#ae916b", width=2)
+            draw.line((x - 2, y + 2, x + 2, y - 2), fill="#cdb088", width=2)
+
+    def centered_title(value, y, font_size, color):
+        font = ImageFont.load_default(size=font_size)
+        draw.text((size // 2, y + 6), value, anchor="mm", font=font, fill="#181313",
+                  stroke_width=4, stroke_fill="#181313")
+        draw.text((size // 2, y), value, anchor="mm", font=font, fill=color,
+                  stroke_width=1, stroke_fill=color)
+
+    centered_title("B E L O W   T H E", 853, 66, "#dfad70")
+    centered_title("COUNTER", 989, 175, "#f6dfb4")
+    draw.line((133, 1114, 1147, 1114), fill="#98724e", width=2)
+    draw.text((size // 2, 1167), "A PROBABLY STOLEN EXPANSION", anchor="mm",
+              font=ImageFont.load_default(size=33), fill="#d5ba95")
     path = ROOT.parent / "workshop" / "preview.png"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    image.resize((512, 512), Image.Resampling.NEAREST).save(path)
+    image.quantize(colors=256).save(path, optimize=True)
+
+
+def showcase_images():
+    destination = ROOT.parent / "docs" / "assets"
+    destination.mkdir(parents=True, exist_ok=True)
+    for room in ("sealed", "growroom", "expanded"):
+        with Image.open(ROOT / f"Paper/scene_{room}.png") as illustration:
+            size = (1280, 720) if room == "growroom" else (960, 540)
+            illustration.convert("RGB").resize(size, Image.Resampling.LANCZOS).save(
+                destination / f"{room}.webp", quality=87, method=6)
 
 
 for room_level in range(4):
@@ -419,3 +444,4 @@ stock_art()
 equipment()
 furnishings()
 workshop_preview()
+showcase_images()

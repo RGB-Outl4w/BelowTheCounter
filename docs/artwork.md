@@ -2,6 +2,8 @@
 
 The three 16:9 room illustrations were made with the built-in ImageGen tool for Below the Counter. The renovated room was generated first. The sealed and expanded rooms were edits of that same original to keep the visual landmarks in place. The room compositions leave the right side for native controls. Scene plants, tray sprites, equipment, the hatch highlight, and the console bezel are generated separately by `tools/draw_assets.py`.
 
+Run `python tools/draw_assets.py` with Pillow 13 to regenerate the sprites, the 1280 × 1280 Workshop cover, and the WebP gallery used by the README and project website. The cover and gallery use the original room illustrations in `Textures/Paper` as their sources.
+
 ## Generation prompts
 
 ### Renovated cellar · `Textures/Paper/scene_growroom.png`
